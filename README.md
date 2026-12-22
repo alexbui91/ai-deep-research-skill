@@ -33,6 +33,27 @@ An Antigravity-native **Deep Research Skill** specialized for **AI/ML academic r
 
 ## Installation
 
+### Automatic Installer (Recommended)
+Run `install.sh` from the repository root to install globally (`~/.gemini/config/skills/deep-research`) and bootstrap the Python `.venv` automatically:
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+Common options:
+```bash
+# Install into a specific project workspace (.agents/skills/deep-research)
+./install.sh --workspace /path/to/your/project
+
+# Install into a custom skills folder
+./install.sh --target /Volumes/Alex/agent_skills/antigravity
+
+# Symlink instead of copying (for active skill development) + run tests
+./install.sh --link --verify
+```
+
+### Manual Installation
 1. **Workspace-scoped (auto-discovered as `/deep-research`):**
    Copy `.agents/skills/deep-research/` into your project's `.agents/skills/` folder.
 2. **Global across workspaces:**
