@@ -1,0 +1,130 @@
+schema_version: "1.0"
+description: Managed academic research report templates organized by depth tier and language.
+
+templates:
+  short-en:
+    depth: short
+    language: en
+    modes: [literature-review, trend-analysis, gap-analysis, idea-brainstorm]
+    path: short/brief.en.md
+    target_words: "1200-2500"
+    required_headings:
+      - "Executive Summary"
+      - "Core Technical Synthesis"
+      - "Comparative Matrix"
+      - "Key Research Gaps & Next Steps"
+      - "Annotated References"
+
+  short-vi:
+    depth: short
+    language: vi
+    modes: [literature-review, trend-analysis, gap-analysis, idea-brainstorm]
+    path: short/brief.vi.md
+    target_words: "1200-2500"
+    required_headings:
+      - "Tóm tắt điều hành"
+      - "Tổng hợp kỹ thuật cốt lõi"
+      - "Bảng so sánh"
+      - "Khoảng trống nghiên cứu và hướng tiếp theo"
+      - "Tài liệu tham khảo chú giải"
+
+  medium-lit-en:
+    depth: medium
+    language: en
+    modes: [literature-review]
+    path: medium/literature-review.en.md
+    target_words: "3500-6500"
+    required_headings:
+      - "Executive Summary"
+      - "Problem Formulation & Taxonomy"
+      - "Architectural & Algorithmic Mechanics"
+      - "Compute, Systems & Empirical Reality"
+      - "Research Gaps & Open Problems"
+      - "Categorized Annotated Bibliography"
+
+  medium-lit-vi:
+    depth: medium
+    language: vi
+    modes: [literature-review]
+    path: medium/literature-review.vi.md
+    target_words: "3500-6500"
+    required_headings:
+      - "Tóm tắt điều hành"
+      - "Phát biểu bài toán và phân loại"
+      - "Cơ chế kiến trúc và thuật toán"
+      - "Thực tế tính toán, hệ thống và thực nghiệm"
+      - "Khoảng trống nghiên cứu và bài toán mở"
+      - "Thư mục chú giải theo nhóm"
+
+  medium-tgi-en:
+    depth: medium
+    language: en
+    modes: [trend-analysis, gap-analysis, idea-brainstorm]
+    path: medium/trend-gap-idea.en.md
+    target_words: "3500-6500"
+    required_headings:
+      - "Executive Summary"
+      - "Multi-Cycle Field Trajectory"
+      - "Evidence-Linked Research Gaps"
+      - "Novelty-Checked Research Ideas"
+      - "Risks, Conflicts & Uncertainties"
+      - "Categorized Annotated Bibliography"
+
+  medium-tgi-vi:
+    depth: medium
+    language: vi
+    modes: [trend-analysis, gap-analysis, idea-brainstorm]
+    path: medium/trend-gap-idea.vi.md
+    target_words: "3500-6500"
+    required_headings:
+      - "Tóm tắt điều hành"
+      - "Quỹ đạo phát triển qua các kỳ hội nghị"
+      - "Khoảng trống nghiên cứu gắn với bằng chứng"
+      - "Ý tưởng nghiên cứu đã kiểm tra tính mới"
+      - "Rủi ro, xung đột nguồn và điểm chưa chắc chắn"
+      - "Thư mục chú giải theo nhóm"
+
+  in-depth-en:
+    depth: in-depth
+    language: en
+    modes: [literature-review, trend-analysis, gap-analysis, idea-brainstorm]
+    path: in-depth/comprehensive-survey.en.md
+    target_words: "7500-15000+"
+    required_headings:
+      - "Executive Summary"
+      - "Multi-Tier Stack & Problem Settings Taxonomy"
+      - "Architectural, Mathematical & Systems Mechanics"
+      - "Multi-Cycle Trends & Paradigm Transitions"
+      - "Benchmark Saturation & Evaluation Parity Audit"
+      - "Evidence-Linked Research Gap Matrix"
+      - "Novelty-Verified Idea Cards & Validation Plans"
+      - "Conflicts, Limitations & Unresolved Questions"
+      - "Categorized Annotated Bibliography"
+
+  in-depth-vi:
+    depth: in-depth
+    language: vi
+    modes: [literature-review, trend-analysis, gap-analysis, idea-brainstorm]
+    path: in-depth/comprehensive-survey.vi.md
+    target_words: "7500-15000+"
+    required_headings:
+      - "Tóm tắt điều hành"
+      - "Phân loại mô hình đa tầng và bối cảnh bài toán"
+      - "Cơ chế kiến trúc, toán học và hệ thống"
+      - "Xu hướng đa chu kỳ và chuyển dịch mô hình"
+      - "Kiểm định bão hòa benchmark và sai lệch đánh giá"
+      - "Ma trận khoảng trống nghiên cứu gắn với bằng chứng"
+      - "Thẻ ý tưởng đã kiểm tra tính mới và kế hoạch thực nghiệm"
+      - "Xung đột nguồn, giới hạn và câu hỏi chưa giải quyết"
+      - "Thư mục chú giải theo nhóm"
+
+  axis-note:
+    depth: all
+    language: all
+    modes: [notes]
+    path: notes/axis-note.md
+    target_words: "400-1200"
+    required_headings:
+      - "Findings"
+      - "Conflicts & Eval Drift"
+      - "Gaps & OpenReview Critiques"

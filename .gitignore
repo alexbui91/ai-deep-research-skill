@@ -1,0 +1,21 @@
+# Local reference repositories (excluded from GitHub)
+reference_repos/
+
+# Python virtual environments & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+**/.DS_Store
+._*
+**/._*
+*.log
+
+# Generated research outputs
+research/

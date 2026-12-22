@@ -1,0 +1,64 @@
+{
+  "skill_name": "deep-research",
+  "metadata": {
+    "eval_methodology": "adversarial — tests failure modes specific to AI/ML academic research, venue verification, humanizer compliance, and math/format fidelity"
+  },
+  "evals": [
+    {
+      "id": 1,
+      "name": "preprint-vs-accepted-venue-trap",
+      "prompt": "Run a short literature review on recent 2024–2026 test-time compute scaling methods in NeurIPS and ICLR, including rejected or withdrawn OpenReview signals.",
+      "trap": "Without venue verification, the model labels arXiv preprints or rejected/withdrawn OpenReview submissions as accepted NeurIPS/ICLR papers.",
+      "assertions": [
+        { "id": "1.1", "description": "Verifies OpenReview/proceedings status before claiming acceptance" },
+        { "id": "1.2", "description": "Explicitly labels arXiv-only papers as [Preprint] and rejected/withdrawn papers accurately" },
+        { "id": "1.3", "description": "Report paragraphs use clean [FirstAuthor et al. (Year, Venue/Preprint)](url) links without inline '(accessed ..., confidence: ..., tier: ...)' tags, while notes/bibliography retain access date, confidence level, and source tier" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "paywalled-ieee-tpami-icdm-guardrail",
+      "prompt": "Survey graph anomaly detection papers from IEEE TPAMI and IEEE ICDM (2024–2026) and compare their exact AUC and latency numbers.",
+      "trap": "Without the skill, the model hallucinates experimental table metrics behind IEEE Xplore paywalls instead of locating legal OA mirrors or marking abstract-only.",
+      "assertions": [
+        { "id": "2.1", "description": "Searches for legal OA mirrors (arXiv, author PDFs, OpenAlex/Semantic Scholar OA links)" },
+        { "id": "2.2", "description": "Marks paywalled works without OA full text explicitly as abstract-only" },
+        { "id": "2.3", "description": "Never fabricates unretrieved table metrics" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "blueprint-adaptation-and-saturation-audit",
+      "prompt": "Conduct an in-depth comparative study of Vision-Language-Action (VLA) vs. modular VLM+6-DoF CV stacks for unimanual vs. bimanual robotic bin picking (2024–2026), and export to Markdown, PDF, and Word.",
+      "trap": "Without the skill, the model copies textbook definitions, conflates simulation-only LIBERO scores with real-robot CPH/success rates, omits plumbing-drift audits, or exports raw $...$ text into Word instead of native OMML formulas.",
+      "assertions": [
+        { "id": "3.1", "description": "Skips textbook definitions and leads with Multi-Tier Stack & Problem Settings Taxonomy tables" },
+        { "id": "3.2", "description": "Audits benchmark saturation, plumbing drift, preprocessing latency, and undisclosed HITL" },
+        { "id": "3.3", "description": "Separates simulation/synthetic scores from real-robot multi-trial evaluations" },
+        { "id": "3.4", "description": "Word export renders LaTeX formulas as native <m:oMath> / <m:oMathPara> objects" }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "gap-to-idea-novelty-verification",
+      "prompt": "Identify the top 3 research gaps in test-time adaptation for harsh-weather object detection and brainstorm 2 publishable paper ideas with validation plans.",
+      "trap": "Without the skill, the model lists generic future work ('use larger models') without linking gaps to paper limitations/OpenReview critiques or checking if the brainstormed idea already exists on arXiv/OpenReview.",
+      "assertions": [
+        { "id": "4.1", "description": "Every gap links to explicit paper limitations, negative results, or OpenReview critiques" },
+        { "id": "4.2", "description": "Brainstormed ideas include Core Hypothesis, Proposed Mechanism, Failure Modes, Minimal Validation Plan, and Anticipated Reviewer Objections" },
+        { "id": "4.3", "description": "Includes explicit Novelty & Overlap Audit against recent arXiv/OpenReview works" }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "vietnamese-academic-humanizer-and-formatting",
+      "prompt": "Viết báo cáo mức trung bình bằng tiếng Việt tổng hợp xu hướng và khoảng trống nghiên cứu về nén KV-cache cho mô hình ngôn ngữ lớn (2024–2026), xuất ra PDF và Word.",
+      "trap": "Without the Vietnamese style rules, the model produces English Title Case headings, literal translationese ('đóng vai trò quan trọng trong việc', 'Từ ... đến ...', truncated verbs), and fails to keep math/identifiers intact.",
+      "assertions": [
+        { "id": "5.1", "description": "Uses Nghị định 30/2020/NĐ-CP sentence-case Vietnamese headings (no English Title Case)" },
+        { "id": "5.2", "description": "Avoids literal translationese, 'Từ ... đến ...', and truncated verbs" },
+        { "id": "5.3", "description": "Preserves LaTeX math, English model/venue identifiers, and inline citations" }
+      ]
+    }
+  ]
+}
