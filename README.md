@@ -96,6 +96,65 @@ Use the skill's `.venv` Python (`.agents/skills/deep-research/.venv/bin/python`)
   report.md -o report.pdf
 ```
 
+## Customizing Report Templates & Prompts
+
+### 1. Updating or Adding Report Templates
+
+Templates live in `.agents/skills/deep-research/templates/` (`short/`, `medium/`, `in-depth/`, and `notes/`) and are registered in `templates/manifest.yaml`.
+
+- **Modify an existing template:**
+  1. Edit the Markdown file (for example, `.agents/skills/deep-research/templates/medium/literature-review.en.md` or `in-depth/comprehensive-survey.vi.md`).
+  2. Keep YAML frontmatter, standard GFM tables, and `$...$` / `$$...$$` LaTeX delimiters so `md_to_docx.py`, `md_to_pdf.py`, and `md_to_pdf_chrome.py` continue to export cleanly.
+  3. If you rename, add, or remove any top-level `##` section heading, update `required_headings` for that template entry in `.agents/skills/deep-research/templates/manifest.yaml` so `validate_report.py` and `pytest` stay in sync.
+  4. For Vietnamese (`.vi.md`) templates, keep sentence-case headings (no English Title Case), full natural verbs, and avoid `"Từ … đến …"` in headings (see `references/writing-style-vi.md`).
+
+- **Add a new template:**
+  1. Create a new file under `short/`, `medium/`, or `in-depth/` (e.g., `.agents/skills/deep-research/templates/medium/systems-audit.en.md`).
+  2. Register it in `.agents/skills/deep-research/templates/manifest.yaml`:
+     ```yaml
+     medium-systems-en:
+       depth: medium
+       language: en
+       modes: [literature-review, gap-analysis]
+       path: medium/systems-audit.en.md
+       target_words: "3500-6500"
+       required_headings:
+         - "Executive Summary"
+         - "Systems & Latency Audit"
+         - "Comparative Matrix"
+         - "Categorized Annotated Bibliography"
+     ```
+  3. Verify the template and headings resolve cleanly:
+     ```bash
+     .agents/skills/deep-research/.venv/bin/python -m pytest -v .agents/skills/deep-research/tests/test_templates_and_refs.py
+     ```
+
+### 2. Updating Prompts, Blueprints & Subagent Instructions
+
+Edit the file matching the layer you want to change:
+
+| What to Change | File to Edit |
+| :--- | :--- |
+| **Canonical user prompt examples** | `example_prompts/general_ai.md`, `application_driven.md`, `robotics_cv.md` *(copy or add new `.md` files for your subfield)* |
+| **Domain framing blueprints & default table columns** | `.agents/skills/deep-research/references/research-blueprints.md` |
+| **Mode axes, tool budgets & `research` subagent prompt** | `.agents/skills/deep-research/references/workflows-and-modes.md` |
+| **Top-level orchestration, depth defaults & routing** | `.agents/skills/deep-research/SKILL.md` *(keep under 200 lines for progressive disclosure)* |
+| **Venue lists, API tactics & paywall rules** | `.agents/skills/deep-research/references/ai-venues-and-sources.md` |
+| **Citation rigor & critique/figure rules** | `.agents/skills/deep-research/references/citations-and-rigor.md`, `references/visual-figures-and-critique.md` |
+| **EN/VI writing & humanizer rules** | `.agents/skills/deep-research/references/writing-style-en.md`, `references/writing-style-vi.md` |
+| **Adversarial quality checks** | `.agents/skills/deep-research/evals/evals.json` |
+
+After editing templates or prompts:
+1. Run the test suite to verify `SKILL.md` line limits, relative links, and `manifest.yaml` headings:
+   ```bash
+   .agents/skills/deep-research/.venv/bin/python -m pytest -v .agents/skills/deep-research/tests
+   ```
+2. Re-sync any installed copy (unless you installed with `--link`):
+   ```bash
+   ./install.sh --global --skip-env
+   # or: ./install.sh --target /Volumes/Alex/agent_skills/antigravity --skip-env
+   ```
+
 ## Running Tests
 
 ```bash
